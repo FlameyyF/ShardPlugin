@@ -8,52 +8,52 @@ on right click:
         set {gem::%player%} to random integer between 1 and 8
         if {gem::%player%} is not {gem::%player%}:
             if {gem::%player%} is 1:
-                send "<#faedcb>You have traded your current crystal to <#b389dd>&lsÊœá´€á´…á´‡<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#b389dd>&lsʜᴀᴅᴇ<#faedcb>!" to player
                 give {crystal.shade::%player%::item} to player
             if {gem::%player%} is 2:
-                send "<#faedcb>You have traded your current crystal to <#f8e574>&lsá´˜á´‡á´‡á´…<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#f8e574>&lsᴘᴇᴇᴅ<#faedcb>!" to player
                 give {crystal.speed::%player%::item} to player
             if {gem::%player%} is 3:
-                send "<#faedcb>You have traded your current crystal to <#cfecfa>&lÒ“ÊŸá´á´¡<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#cfecfa>&lғʟᴏᴡ<#faedcb>!" to player
                 give {crystal.flow::%player%::item} to player
             if {gem::%player%} is 4:
-                send "<#faedcb>You have traded your current crystal to <#007fbc>&lá´á´„á´‡á´€É´Éªá´„<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#007fbc>&lᴏᴄᴇᴀɴɪᴄ<#faedcb>!" to player
                 give {crystal.oceanic::%player%::item} to player
             if {gem::%player%} is 5:
-                send "<#faedcb>You have traded your current crystal to <#f3c955>&lÒ“ÊŸá´€á´á´‡<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#f3c955>&lғʟᴀᴍᴇ<#faedcb>!" to player
                 give {crystal.flame::%player%::item} to player
             if {gem::%player%} is 6:
-                send "<#faedcb>You have traded your current crystal to <#6d6d6d>&lá´á´‡á´›á´€ÊŸÊŸÉªá´„<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#6d6d6d>&lᴍᴇᴛᴀʟʟɪᴄ<#faedcb>!" to player
                 give {crystal.metallic::%player%::item} to player
             if {gem::%player%} is 7:
-                send "<#faedcb>You have traded your current crystal to <#9b0000>&lsá´›Ê€á´‡É´É¢á´›Êœ<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#9b0000>&lsᴛʀᴇɴɢᴛʜ<#faedcb>!" to player
                 give {crystal.strength::%player%::item} to player
             if {gem::%player%} is 8:
                 give {crystal.greed::%player%::item} to player
-                send "<#faedcb>You have traded your current crystal to <#00a404>&lÉ¢Ê€á´‡á´‡á´…<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#00a404>&lɢʀᴇᴇᴅ<#faedcb>!" to player
         else:
             set {gem::%player%} to random integer between 1 and 8
             if {gem::%player%} is 1:
-                send "<#faedcb>You have traded your current crystal to <#b389dd>&lsÊœá´€á´…á´‡<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#b389dd>&lsʜᴀᴅᴇ<#faedcb>!" to player
                 give {crystal.shade::%player%::item} to player
             if {gem::%player%} is 2:
-                send "<#faedcb>You have traded your current crystal to <#f8e574>&lsá´˜á´‡á´‡á´…<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#f8e574>&lsᴘᴇᴇᴅ<#faedcb>!" to player
                 give {crystal.speed::%player%::item} to player
             if {gem::%player%} is 3:
-                send "<#faedcb>You have traded your current crystal to <#cfecfa>&lÒ“ÊŸá´á´¡<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#cfecfa>&lғʟᴏᴡ<#faedcb>!" to player
                 give {crystal.flow::%player%::item} to player
             if {gem::%player%} is 4:
-                send "<#faedcb>You have traded your current crystal to <#007fbc>&lá´á´„á´‡á´€É´Éªá´„<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#007fbc>&lᴏᴄᴇᴀɴɪᴄ<#faedcb>!" to player
                 give {crystal.oceanic::%player%::item} to player
             if {gem::%player%} is 5:
-                send "<#faedcb>You have traded your current crystal to <#f3c955>&lÒ“ÊŸá´€á´á´‡<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#f3c955>&lғʟᴀᴍᴇ<#faedcb>!" to player
                 give {crystal.flame::%player%::item} to player
             if {gem::%player%} is 6:
-                send "<#faedcb>You have traded your current crystal to <#6d6d6d>&lá´á´‡á´›á´€ÊŸÊŸÉªá´„<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#6d6d6d>&lᴍᴇᴛᴀʟʟɪᴄ<#faedcb>!" to player
                 give {crystal.metallic::%player%::item} to player
             if {gem::%player%} is 7:
-                send "<#faedcb>You have traded your current crystal to <#9b0000>&lsá´›Ê€á´‡É´É¢á´›Êœ<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#9b0000>&lsᴛʀᴇɴɢᴛʜ<#faedcb>!" to player
                 give {crystal.strength::%player%::item} to player
             if {gem::%player%} is 8:
                 give {crystal.greed::%player%::item} to player
-                send "<#faedcb>You have traded your current crystal to <#00a404>&lÉ¢Ê€á´‡á´‡á´…<#faedcb>!" to player
+                send "<#faedcb>You have traded your current crystal to <#00a404>&lɢʀᴇᴇᴅ<#faedcb>!" to player
