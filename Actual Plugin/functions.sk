@@ -1,0 +1,75 @@
+function lightningDust(player: player):
+    # Dust options
+    set {_boltDust} to dustOption(rgb(89, 216, 255), 1.25)       # main bolt
+    set {_boltDust2} to dustOption(rgb(182, 182, 182), 1.25)     # highlight
+
+    # HEIGHT above player where bolt starts
+    set {_startHeight} to 50
+    set {_steps} to 15 # fewer steps = faster twisting
+
+    loop {_steps} times:
+        # Get updated player location each step
+        set {_baseLoc} to location of {_player}
+        add {_startHeight} to y-coordinate of {_baseLoc}
+
+        set {_p} to {_baseLoc}
+
+        # Horizontal jitter for twisting
+        add random number between -0.4 and 0.4 to x-coordinate of {_p}
+        add random number between -0.4 and 0.4 to z-coordinate of {_p}
+
+        # Move vertically toward player
+        subtract loop-number * ({_startHeight} / {_steps}) from y-coordinate of {_p}
+
+        # Draw main bolt thicker
+        loop 2 times:
+            set {_b} to {_p}
+            add random number between -0.08 and 0.08 to x-coordinate of {_b}
+            add random number between -0.08 and 0.08 to y-coordinate of {_b}
+            add random number between -0.08 and 0.08 to z-coordinate of {_b}
+            draw 1 of dust using {_boltDust} at {_b}
+            draw 1 of dust using {_boltDust2} at {_b}
+
+        # SIDE FORKS (multiple branching strikes)
+        loop 2 times: # number of branches per step
+            chance of 60%:
+                set {_branch} to {_p}
+                set {_branchLength} to random number between 3 and 6
+                loop {_branchLength} times:
+                    add random number between -0.35 and 0.35 to x-coordinate of {_branch}
+                    subtract 0.5 from y-coordinate of {_branch}
+                    add random number between -0.35 and 0.35 to z-coordinate of {_branch}
+                    draw 2 of dust using {_boltDust} at {_branch}
+                    draw 2 of dust using {_boltDust2} at {_branch}
+
+function manaBar(p: player) :: text:
+    set {_filled} to {mana::%{_p}%}
+    if {_filled} is not set:
+        set {_filled} to 5
+    if {_filled} < 0:
+        set {_filled} to 0
+    if {_filled} > 10:
+        set {_filled} to 10
+
+    set {_bar} to "&8[ &e"
+    loop 10 times:
+        if loop-number <= {_filled}:
+            set {_bar} to "%{_bar}%⏹"
+        else:
+            if "%{_bar}%" does not contain "&7":
+                set {_bar} to "%{_bar}%&7"
+            set {_bar} to "%{_bar}%⏹"
+    set {_bar} to "%{_bar}% &8]"
+    return {_bar}
+
+
+function setCrystalItems(p: player):
+    set {crystal.shade::%{_p}%::item} to echo shard named "<#b389dd>&lsʜᴀᴅᴇ <#faedcb>sʜᴀʀᴅ" with lore "&f&lᴄᴏɴᴛʀᴏʟ ᴛʜᴇ ᴛɪᴅᴇs ᴏғ ᴛʜᴇ ᴄᴏsᴍᴏs" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Ghostly" and "&7- Phasing" and "&7- Spectral Interference" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#5a3198>Shadow Plane" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#7623b1>sʜᴀᴅᴏᴡ sᴛᴇᴘ" and "&7- <#e43a96>ʀ<#db3fa0>ᴇ<#d144aa>s<#c849b4>ᴏ<#be4fbf>ɴ<#b554c9>ᴀ<#ab59d3>ɴ<#a25edd>ᴄ<#9863e7>ᴇ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#aaaaaa>ᴍ<#aeaca6>ᴏ<#b3aea2>ᴏ<#b7b09e>ɴ<#bbb29a>ʟ<#c0b495>ɪ<#c4b691>ᴛ <#cdba89>ᴘ<#d1bc85>ᴜ<#d5be81>ʀ<#d9c07d>ɪ<#dec279>ғ<#e2c475>ɪ<#e6c671>ᴄ<#ebc86c>ᴀ<#efca68>ᴛ<#f3cc64>ɪ<#f8ce60>ᴏ<#fcd05c>ɴ" with all item flags
+    set {crystal.speed::%{_p}%::item} to echo shard named "<#f8e574>&lsᴘᴇᴇᴅ <#faedcb>sʜᴀʀᴅ" with lore "&f&lʙᴇ ᴍᴏʀᴇ ᴀɢɪʟᴇ ᴛʜᴀɴ ᴀ sᴛᴏʀᴍ" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Tireless" and "&7- Speed" and "&7- Enchants Efficiency" and "&7- Enchants Soul Speed" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#fdff88>Quick Pace" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#cecf8a>sʟᴏᴛʜs sᴇᴅᴀᴛɪᴠᴇ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#eef114>ᴠ<#e8ef26>ᴇ<#e1ed38>ʟ<#dbeb4a>ᴏ<#d5e95c>ᴄ<#cee76e>ɪ<#c8e580>ᴛ<#c2e393>ʏ <#b5dfb7>ʙ<#afddc9>ᴏ<#a9dbdb>ᴏ<#a2d9ed>s<#9cd7ff>ᴛ" with all item flags
+    set {crystal.flow::%{_p}%::item} to echo shard named "<#cfecfa>&lғʟᴏᴡ <#faedcb>sʜᴀʀᴅ" with lore "&f&lʙʟᴏᴡ ᴛʜᴇᴍ ʙᴀᴄᴋ ʟɪᴋᴇ ᴀ ʙʀᴇᴇᴢᴇ" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Weaver" and "&7- No Fall Damage" and "&7- Enchants Feather Falling" and "&7- Enchants Wind Burst" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#d2d2d2>Double Jump" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#999999>ᴅᴀsʜ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#e7e7e7>ʙ<#dedede>ʟ<#d5d5d5>ᴏ<#cccccc>ᴡ<#c2c2c2>ʙ<#b9b9b9>ᴀ<#b0b0b0>ᴄ<#a7a7a7>ᴋ" with all item flags
+    set {crystal.oceanic::%{_p}%::item} to echo shard named "<#007fbc>&lᴏᴄᴇᴀɴɪᴄ <#faedcb>sʜᴀʀᴅ" with lore "&f&lsɪɴᴋ ᴛʜᴇᴍ ᴅᴏᴡɴ ᴛɪʟʟ ᴛʜᴇ ᴅʀᴏᴡɴ" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Anaerobic Respiration" and "&7- Underwater Sight" and "&7- Homeland" and "&7- Pressure" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#5cbdec>Wave Rider" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#ffffff>ɢ<#e9f8ff>ᴇ<#d3f1ff>ʏ<#bceaff>s<#a6e3ff>ᴇ<#90dcff>ʀ" and "&7- <#fce45c>ᴘ<#eae377>ᴜ<#d8e192>ʀ<#c6e0ae>ɪ<#b4dfc9>ғ<#a2dde4>ɪ<#90dcff>ᴇ<#7cd0f8>ᴅ <#54b7eb>ᴀ<#40abe4>ǫ<#2c9ede>ᴜ<#1892d7>ᴀ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#9edbf8>ᴡ<#8fceee>ʜ<#7fc1e4>ɪ<#70b4da>ʀ<#61a7d0>ʟ<#5199c5>ᴘ<#428cbb>ᴏ<#327fb1>ᴏ<#2372a7>ʟ" and "&7- <#4498db>ғ<#419bd8>ʟ<#3f9ed5>ᴀ<#3ca2d2>s<#3aa5cf>ʜ <#34abca>ғ<#32aec7>ʟ<#2fb2c4>ᴏ<#2db5c1>ᴏ<#2ab8be>ᴅ" with all item flags
+    set {crystal.flame::%{_p}%::item} to echo shard named "<#f3c955>&lғʟᴀᴍᴇ <#faedcb>sʜᴀʀᴅ" with lore "&f&lsᴄᴏʀᴄʜ ᴛʜᴇᴍ ᴜɴᴛɪʟ ᴛʜᴇʏ'ʀᴇ ᴀsʜᴇs" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Fire Resistance" and "&7- Volcanic" and "&7- Enchants Fire Aspect" and "&7- Enchants Flame" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#85681a>Scorched" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#796c4b>ᴍ<#81754a>ᴇ<#897e4a>ᴛ<#918749>ᴇ<#999148>ᴏ<#a09a47>ʀ<#a8a347>ɪ<#b0ac46>ᴛ<#b8b545>ᴇ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#c89712>ᴇ<#cd9220>ʀ<#d28e2f>ᴜ<#d7893d>ᴘ<#db854c>ᴛ<#e0805a>ɪ<#e57c69>ᴏ<#ea7777>ɴ" with all item flags
+    set {crystal.metallic::%{_p}%::item} to echo shard named "<#6d6d6d>&lᴍᴇᴛᴀʟʟɪᴄ <#faedcb>sʜᴀʀᴅ" with lore "&f&lᴄʟᴀɴᴋᴇʀs ᴄᴀɴᴛ ᴄᴏᴍᴘᴀʀᴇ" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Metal Frame" and "&7- Natural Charge" and "&7- Magnetic Pull" and "&7- Enchants Protection" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#929292>R<#8d8d8d>e<#878787>i<#828282>n<#7c7c7c>f<#777777>o<#717171>r<#6c6c6c>c<#666666>e" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#fcd05c>ᴇ<#efd265>ʟ<#e2d36e>ᴇ<#d5d576>ᴄ<#c8d67f>ᴛ<#bbd888>ʀ<#aed991>ɪ<#a0db99>ᴄ <#86deab>ᴘ<#79dfb4>ᴜ<#6ce1bc>s<#5fe2c5>ʜ" and "&7- <#838383>ɴ<#868282>ᴜ<#898181>ᴍ<#8b8080>ʙ<#8e7f7f>ᴇ<#917e7e>ᴅ <#977b7b>ᴅ<#997a7a>ᴏ<#9c7979>ᴡ<#9f7878>ɴ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#5fe2c5>ʙ<#69e2c1>ᴀ<#73e1bd>ᴛ<#7de1b8>ᴛ<#87e1b4>ᴇ<#91e0b0>ʀ<#9be0ac>ʏ <#afdfa4>ᴅ<#b9df9f>ɪ<#c3de9b>s<#cdde97>ᴄ<#d7de93>ʜ<#e1dd8f>ᴀ<#ebdd8a>ʀ<#f5dc86>ɢ<#ffdc82>ᴇ" and "&7- <#e25f5f>ɴ<#df5858>ᴇ<#dd5151>ɢ<#da4b4b>ᴀ<#d84444>ᴛ<#d53d3d>ɪ<#d33636>ᴠ<#d03030>ᴇ <#cb2222>ᴇ<#c81b1b>ɴ<#c61414>ᴇ<#c30e0e>ʀ<#c10707>ɢ<#be0000>ʏ" with all item flags
+    set {crystal.strength::%{_p}%::item} to echo shard named "<#9b0000>&lsᴛʀᴇɴɢᴛʜ <#faedcb>sʜᴀʀᴅ" with lore "&f&lᴄʀᴇᴀᴛᴏʀ ᴏғ ᴀ ᴏɴᴇ-ᴍᴀɴ ᴀʀᴍʏ" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Strength" and "&7- Bleeding" and "&7- Beserk" and "&7- Enchants Sharpness" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#c84949>Instinct" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#dd8989>ʙ<#d77e7e>ʟ<#d17272>ᴏ<#ca6767>ᴏ<#c45b5b>ᴅ<#be5050>ᴛ<#b84545>ʜ<#b23939>ᴏ<#ab2e2e>ʀ<#a52222>ɴ<#9f1717>s" and "&7- <#ff6565>ʜ<#fb5e5e>ᴜ<#f65757>ɴ<#f24f4f>ᴛ<#ee4848>ᴇ<#ea4141>ʀ<#e53a3a>s <#dd2b2b>ᴘ<#d82424>ʀ<#d41d1d>ᴏ<#d01616>ᴡ<#cc0e0e>ᴇ<#c70707>s<#c30000>s" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#f39595>ғ<#ec8b8b>ʀ<#e48181>ᴀ<#dd7777>ᴄ<#d56d6d>ᴛ<#ce6363>ᴜ<#c65959>ʀ<#bf4f4f>ᴇ" with all item flags
+    set {crystal.greed::%{_p}%::item} to echo shard named "<#00a404>&lɢʀᴇᴇᴅ <#faedcb>sʜᴀʀᴅ" with lore "&f&lʜᴏᴡ ᴛʜᴇ ᴡᴀʏ sɪɴs ᴄᴏɴsᴜᴍᴇ ᴛʜᴇ ᴜɴʟᴜᴄᴋʏ" and "" and " &8|    &6Mana    &8| " and "%manaBar({_p})%" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Lowered Trades" and "&7- Lucky" and "&7- Enchants Mending" and "&7- Enchants Fortune" and "&7- Enchants Looting" and "&7- 1.5x XP" and "&7- Extra Armor Damage" and "&7- Bonus Ores" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#20db25>Slots" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#a5cf8c>ᴇ<#a0ce85>ᴠ<#9cce7d>ᴇ<#97cd76>ʀ<#92cd6f>ʟ<#8dcc67>ᴀ<#89cc60>s<#84cb59>ᴛ<#7fcb52>ɪ<#7aca4a>ɴ<#76c943>ɢ <#6cc834>ɢ<#67c82d>ʀ<#63c726>ᴇ<#5ec71e>ᴇ<#59c617>ᴅ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#318300>ᴛ<#598523>ᴀ<#808846>ɪ<#a88a69>ɴ<#cf8c8c>ᴛ" with all item flags
+    enchant {crystal.shade::%{_p}%::item}, {crystal.speed::%{_p}%::item}, {crystal.flow::%{_p}%::item}, {crystal.oceanic::%{_p}%::item}, {crystal.flame::%{_p}%::item}, {crystal.metallic::%{_p}%::item}, {crystal.strength::%{_p}%::item}, {crystal.greed::%{_p}%::item} with curse of vanishing 1

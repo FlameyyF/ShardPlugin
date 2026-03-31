@@ -1,0 +1,179 @@
+on right click:
+    if player's offhand tool is {crystal.speed::%player%::item}:
+        if {quickpaceactive::%player%} or {QuickPaceCooldown::%player%} is set:
+            stop
+        else:
+            {crystal.disabled::%player%} is not set
+            if {-doublerightclick::%player%} is not set:
+                set {-doublerightclick::%player%} to true
+                wait 0.25 second
+                if {-doublerightclick::%player%} is set:
+                    delete {-doublerightclick::%player%}
+            else:
+                set {quickpaceactive::%player%} to true
+                play sound "minecraft:block.beacon.power_select" with volume 1.25 with pitch 2 to player
+                set {QuickPaceCooldownShow::%player%} to "&bActive..."
+                send "&7You have activated <#fdff88>Quick Pace&7!" to player
+                wait 10 seconds
+                set {QuickPaceCooldown::%player%} to 31
+                set {QuickPaceCooldownShow::%player%} to "30s"
+                delete {quickpaceactive::%player%}
+
+on right click:
+    player is not sneaking
+    if player's tool is {crystal.speed::%player%::item}:
+        if {VelocityBoostCooldown::%player%} is not set:
+            {crystal.disabled::%player%} is not set
+            if {VelocityBoostCharges::%player%} is not set:
+                play sound "minecraft:block.beacon.power_select" with volume 0.65 with pitch 2 to player
+                send "&7When hitting a person you gain another charge, missing will result in a bigger cooldown. (Cancellable with Crouch Right-Clicking)" to player
+                set {VelocityBoostCountup::%player%} to 20
+                set {VelocityBoostCharges::%player%} to 3
+            else if {VelocityBoostCharges::%player%} <= 3:
+                if {VelocityBoostCharges::%player%} > 0:
+                    if {VelocityBoostCharges::%player%} is 1:
+                        set {VelocityBoostCountup::%player%} to 2
+                    else:
+                        set {VelocityBoostCountup::%player%} to 8
+                    remove 1 from {VelocityBoostCharges::%player%}
+                    play sound "minecraft:item.trident.thunder" at player's location
+                    play sound "minecraft:entity.lightning_bolt.thunder" at player's location
+                    play sound "minecraft:entity.generic.explode" at player's location
+                    lightningDust(player)
+                    set {_dir} to vector from yaw player's yaw and pitch 0
+                    set {_dir}.y to 0.15  # slight lift
+                    set velocity of player to {_dir} * 2.5
+                    
+                    # Trail variable for particle effect
+                    set {-speeddashTrail::%player%} to true
+                    wait 1.5 seconds
+                    delete {-speeddashTrail::%player%}
+
+on right click:
+    player is sneaking
+    if player's tool is {crystal.speed::%player%::item}:
+        if {VelocityBoostCharges::%player%} > 0:
+            play sound "minecraft:block.beacon.deactivate" with volume 0.65 with pitch 1.25 to player
+            delete {VelocityBoostCountup::%player%}
+            delete {VelocityBoostCharges::%player%}
+            set {VelocityBoostCooldown::%player%} to 65
+            set {VelocityBoostCooldownShow::%player%} to "&c%{VelocityBoostCooldown::%player%}%s"       
+
+on left click:
+    if player's tool is {crystal.speed::%player%::item}:
+        {crystal.disabled::%player%} is not set
+        if {SlothsSedativeCooldownShow::%player%} is not "&bActive...":
+            {SlothsSedativeCooldown::%player%} is not set
+            set {SlothsSedativeCooldownShow::%player%} to "&bActive..."
+            set {slothsedate::%player%} to true
+            send "&7You have activated <#cecf8a>Sloths Sedative&7! Your next attack will inflict a cancellable 15s stun!" to player
+            wait 10 seconds
+            if {slothsedate::%player%} is set:
+                send "&7You failed to hit someone in 10 seconds." to player
+                set {SlothsSedativeCooldownShow::%player%} to "120s"
+                delete {slothsedate::%player%}
+                set {SlothsSedativeCooldown::%player%} to 121
+
+on damage:
+    if {slothsedate::%attacker%} is set:
+        {crystal.disabled::%attacker%} is not set
+        delete {slothsedate::%attacker%}
+        if victim is not invisible:
+            send "<#faedcb>You have stunned <#c3bdaf>%victim%" to attacker
+        else:
+            send "<#faedcb>You have stunned <#c3bdaf>&k123" to attacker
+        if attacker is not invisible:
+            send "<#faedcb>You have been stunned by <#c3bdaf>%attacker%" to victim
+        else:
+            send "<#faedcb>You have been stunned by <#c3bdaf>&k123" to victim
+        set {speedstunned::%victim%} to true
+        set {no::%victim%} to true
+        set {SlothsSedativeCooldownShow::%attacker%} to "120s"
+        set {SlothsSedativeCooldown::%attacker%} to 121
+        wait a tick
+        delete {no::%victim%}
+        wait 15 seconds
+        delete {speedstunned::%victim%}   
+
+on entity move:
+    if {speedstunned::%entity%} is set:
+        cancel event
+
+on damage:
+    if {speedstunned::%victim%} is set:
+        if {no::%victim%} is not set:
+            delete {speedstunned::%victim%}
+
+every tick:
+    loop all players:
+        if {-speeddashTrail::%loop-player%} is set:
+            draw 1 of dust particle using dustOption(rgb(89, 216, 255), 0.65) at loop-player
+            draw 1 of dust particle using dustOption(rgb(182, 182, 182), 0.65) at loop-player
+            loop all players in radius 2 of loop-player:
+                if loop-player-2 is not loop-player-1:
+                    delete {-speeddashTrail::%loop-player-1%}
+                    add 2 to {VelocityBoostCharges::%loop-player-1%}
+                    set {VelocityBoostCountup::%loop-player-1%} to 10
+                    set {_dir} to vector from yaw loop-player-1's yaw and pitch 0
+                    set {_dir}.x to 0
+                    set {_dir}.y to 0
+                    set {_dir}.z to 0  # slight lift
+                    set velocity of loop-player-1 to {_dir}
+                    damage loop-player-2 by 3.5 hearts
+                    delete {-speeddashTrail::%loop-player-1%}
+                    wait a tick
+                    if {VelocityBoostCharges::%loop-player-1%} >= 3:
+                        set {VelocityBoostCharges::%loop-player-1%} to 3
+
+every second:
+    loop all players:
+        if {QuickPaceCooldown::%loop-player%} is set:
+            if {QuickPaceCooldown::%loop-player%} is not 0:
+                remove 1 from {QuickPaceCooldown::%loop-player%}
+                set {QuickPaceCooldownShow::%loop-player%} to "%{QuickPaceCooldown::%loop-player%}%s"
+            else:
+                delete {QuickPaceCooldown::%loop-player%}
+                set {QuickPaceCooldownShow::%loop-player%} to "&aReady!"
+        if {VelocityBoostCountup::%loop-player%} is set:
+            if {VelocityBoostCountup::%loop-player%} is not 0:
+                remove 1 from {VelocityBoostCountup::%loop-player%}
+                if {VelocityBoostCharges::%loop-player%} is set:
+                    set {VelocityBoostCooldownShow::%loop-player%} to "&b%{VelocityBoostCharges::%loop-player%}%/3 %{VelocityBoostCountup::%loop-player%}%s"
+                if {VelocityBoostCountup::%loop-player%} is 0:
+                    if {VelocityBoostCharges::%loop-player%} is not 0:
+                        remove 1 from {VelocityBoostCharges::%loop-player%}
+                        set {VelocityBoostCountup::%loop-player%} to 11
+                        set {VelocityBoostCooldownShow::%loop-player%} to "&b%{VelocityBoostCharges::%loop-player%}%/3 10s"
+                    else:
+                        delete {VelocityBoostCountup::%loop-player%}
+                        delete {VelocityBoostCharges::%loop-player%}
+                        set {VelocityBoostCooldown::%loop-player%} to 110
+                        set {VelocityBoostCooldownShow::%loop-player%} to "&c%{VelocityBoostCooldown::%loop-player%}%s"          
+            else:
+                if {VelocityBoostCharges::%loop-player%} = 0:
+                    delete {VelocityBoostCountup::%loop-player%}
+                    delete {VelocityBoostCharges::%loop-player%}
+                    set {VelocityBoostCooldown::%loop-player%} to 110
+                    set {VelocityBoostCooldownShow::%loop-player%} to "&c%{VelocityBoostCooldown::%loop-player%}%s"
+        if {VelocityBoostCooldown::%loop-player%} is set:
+            if {VelocityBoostCooldown::%loop-player%} is not 0:
+                remove 1 from {VelocityBoostCooldown::%loop-player%}
+                set {VelocityBoostCooldownShow::%loop-player%} to "%{VelocityBoostCooldown::%loop-player%}%s"
+            else:
+                delete {VelocityBoostCooldown::%loop-player%}
+                set {VelocityBoostCooldownShow::%loop-player%} to "&aReady!"
+        if {SlothsSedativeCooldown::%loop-player%} is set:
+            if {SlothsSedativeCooldown::%loop-player%} is not 0:
+                remove 1 from {SlothsSedativeCooldown::%loop-player%}
+                set {SlothsSedativeCooldownShow::%loop-player%} to "%{SlothsSedativeCooldown::%loop-player%}%s"
+            else:
+                delete {SlothsSedativeCooldown::%loop-player%}
+                set {SlothsSedativeCooldownShow::%loop-player%} to "&aReady!"
+
+every tick:
+    loop all players:
+        if loop-player's tool or loop-player's offhand tool is {crystal.speed::%loop-player%::item}:
+            if {crystal.disabled::%loop-player%} is not set:
+                send actionbar "&c%{SlothsSedativeCooldownShow::%loop-player%}% &7| &c%{QuickPaceCooldownShow::%loop-player%}% &7| &C%{VelocityBoostCooldownShow::%loop-player%}%" to loop-player
+            else:
+                send actionbar "<#b389dd>&k??<#b389dd>s &7| <#ffecbb>🔒 &7| <#b389dd>&k??<#b389dd>s" to loop-player

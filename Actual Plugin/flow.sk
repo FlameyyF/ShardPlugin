@@ -1,0 +1,166 @@
+on flight toggle:
+    if player has {crystal.flow::%player%::item}:
+        if player's gamemode is not creative:
+            cancel event
+            wait a tick
+            set player's flight state to false
+            set {-doublejumpTrail::%player%} to true
+
+            set {_v} to velocity of player
+            set {_dir} to vector from yaw player's yaw and pitch 0
+            set {_dir}.y to 0.85
+
+            set velocity of player to {_v} + ({_dir} * 1.5)
+
+            set {DoubleJumpCooldownShow::%player%} to "&bActive..."
+
+on player move:
+    player's gamemode is not creative:
+        player's tool or offhand tool is {crystal.flow::%player%::item}:
+            if {DoubleJumpCooldown::%player%} is not set:
+                {crystal.disabled::%player%} <= 0
+                {crystal.disabled::%player%} is not set
+                {DoubleJumpCooldownShow::%player%} is not "&bActive..."
+                set player's flight state to true
+                
+on damage:
+    damage cause is fall:
+        victim's tool or victim's offhand tool is {crystal.flow::%victim%::item}:
+            cancel event
+
+every tick:
+    loop all players:
+        if {-doublejumpTrail::%loop-player%} is set:
+            draw 1 of dust particle using dustOption(rgb(223, 223, 223), 0.65) at loop-player
+            draw 1 of dust particle using dustOption(rgb(117, 117, 117), 0.65) at loop-player
+
+every 2 tick:
+    loop all players:
+        if {-doublejumpTrail::%loop-player%} is set:
+            if loop-player is on ground:
+                delete {-doublejumpTrail::%loop-player%}
+                delete {DoubleJumpCooldownShow::%loop-player%}
+                set {DoubleJumpCooldown::%loop-player%} to 8
+                set {DoubleJumpCooldownShow::%loop-player%} to "7s"
+
+on right click:
+    if player's tool is {crystal.flow::%player%::item}:
+        if {DashCooldown::%player%} is not set:
+            {crystal.disabled::%player%} is not set
+            
+            # Set cooldown (example: 5 seconds = 100 ticks)
+            
+            # Create dash velocity
+            set {_dir} to vector from yaw player's yaw and pitch 0
+            set {_dir}.y to 0.15  # slight lift
+            set velocity of player to {_dir} * 4.5
+            
+            # Trail variable for particle effect
+            set {-dashTrail::%player%} to true
+            
+            # Optional display
+            set {DashCooldownShow::%player%} to "&bActive..."
+
+every 2 tick:
+    loop all players:
+        if {-dashTrail::%loop-player%} is set:
+            if loop-player is on ground:
+                delete {-dashTrail::%loop-player%}
+                set {DashCooldown::%loop-player%} to 26
+                set {DashCooldownShow::%loop-player%} to "25s"
+
+every tick:
+    loop all players:
+        if {-doublejumpTrail::%loop-player%} is set:
+            draw 1 of dust particle using dustOption(rgb(223, 223, 223), 0.65) at loop-player
+            draw 1 of dust particle using dustOption(rgb(117, 117, 117), 0.65) at loop-player
+
+on left click:
+    if player's tool is {crystal.flow::%player%::item}:
+        if {BlowbackCooldown::%player%} is not set:
+            {crystal.disabled::%player%} is not set
+            set {BlowbackCooldown::%player%} to 90
+            set {BlowbackCooldownShow::%player%} to "90s"
+            loop all players in radius 5 of player:
+                if loop-player is not player:
+                    set {_dx} to x-coordinate of loop-player - x-coordinate of player
+                    set {_dz} to z-coordinate of loop-player - z-coordinate of player
+
+                    # Normalize the vector
+                    set {_length} to sqrt(({_dx} * {_dx}) + ({_dz} * {_dz}))
+                    if {_length} > 0:
+                        set {_dx} to {_dx} / {_length}
+                        set {_dz} to {_dz} / {_length}
+                        # Apply stronger knockback
+                        set velocity of loop-player to vector({_dx} * 3.5, 2.6, {_dz} * 3.5)
+            set {Fire.Crisp.Location::%player%} to player's location
+            set {_fccircles::circle} to a circle of radius 0.75
+            set {_fccircles::smallcircle} to a circle of radius 1
+            set {_fccircles::smallcircle1} to a circle of radius 1.25
+            set {_fccircles::smallcircle2} to a circle of radius 1.5
+            set {_fccircles::smallcircle3} to a circle of radius 1.75
+            set {_fccircles::mediumcircle} to a circle of radius 2
+            set {_fccircles::mediumcircle1} to a circle of radius 2.25
+            set {_fccircles::mediumcircle2} to a circle of radius 2.5
+            set {_fccircles::mediumcircle3} to a circle of radius 2.75
+            set {_fccircles::largecircle} to a circle of radius 3
+            set {_fccircles::largecircle1} to a circle of radius 3.5
+            set {_fccircles::largecircle2} to a circle of radius 4
+            set {_fccircles::largecircle3} to a circle of radius 4.5
+            set {_fccircles::finalcircle} to a circle of radius 5
+            set particle of {_fccircles::*} to dust particle using dustOption(rgb(182, 182, 182), 1) with force
+
+            draw shapes {_fccircles::circle} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::smallcircle} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::smallcircle1} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::smallcircle2} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::smallcircle3} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::mediumcircle} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::mediumcircle1} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::mediumcircle2} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::mediumcircle3} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::largecircle} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::largecircle1} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::largecircle2} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::largecircle3} at {Fire.Crisp.Location::%player%}
+            draw shapes {_fccircles::finalcircle} at {Fire.Crisp.Location::%player%}
+            wait 1 tick
+            draw shapes {_fccircles::finalcircle} at {Fire.Crisp.Location::%player%}
+
+every second:
+    loop all players:
+        if {DoubleJumpCooldown::%loop-player%} is set:
+            if {DoubleJumpCooldown::%loop-player%} is not 0:
+                remove 1 from {DoubleJumpCooldown::%loop-player%}
+                set {DoubleJumpCooldownShow::%loop-player%} to "%{DoubleJumpCooldown::%loop-player%}%s"
+            else:
+                delete {DoubleJumpCooldown::%loop-player%}
+                set {DoubleJumpCooldownShow::%loop-player%} to "&aReady!"
+        if {DashCooldown::%loop-player%} is set:
+            if {DashCooldown::%loop-player%} is not 0:
+                remove 1 from {DashCooldown::%loop-player%}
+                set {DashCooldownShow::%loop-player%} to "%{DashCooldown::%loop-player%}%s"
+            else:
+                delete {DashCooldown::%loop-player%}
+                set {DashCooldownShow::%loop-player%} to "&aReady!"
+        if {BlowbackCooldown::%loop-player%} is set:
+            if {BlowbackCooldown::%loop-player%} is not 0:
+                remove 1 from {BlowbackCooldown::%loop-player%}
+                set {BlowbackCooldownShow::%loop-player%} to "%{BlowbackCooldown::%loop-player%}%s"
+            else:
+                delete {BlowbackCooldown::%loop-player%}
+                set {BlowbackCooldownShow::%loop-player%} to "&aReady!"
+
+every tick:
+    loop all players:
+        if loop-player's tool or loop-player's offhand tool is {crystal.flow::%loop-player%::item}:
+            if {crystal.disabled::%loop-player%} is not set:
+                send actionbar "&c%{BlowbackCooldownShow::%loop-player%}% &7| &c%{DoubleJumpCooldownShow::%loop-player%}% &7| &C%{DashCooldownShow::%loop-player%}%" to loop-player
+            else:
+                send actionbar "<#b389dd>&k??<#b389dd>s &7| <#ffecbb>🔒 &7| <#b389dd>&k??<#b389dd>s" to loop-player

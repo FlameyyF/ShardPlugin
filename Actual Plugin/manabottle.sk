@@ -1,0 +1,27 @@
+on drink:
+    if event-item is {Mana.Item}:
+        if {mana::%player%} = 10:
+            send "&cYour mana is already full." to player
+            stop
+        else:
+            add 1 to {mana::%player%}
+            execute console command "powers:shardreload %player%"
+            wait a tick
+            remove 1 glass bottle from player
+
+on death:
+    victim is player
+    if attacker is player:
+        if {mana::%victim%} > 0:
+            execute console command "powers:shardreload %victim%"
+            remove 1 from {mana::%victim%}
+            if {mana::%attacker%} > 0:
+                if {mana::%attacker%} < 10:
+                    add 1 to {mana::%attacker%}
+                    execute console command "powers:shardreload %attacker%"
+                else:
+                    drop 1 of {Mana.Item} at location of victim
+    else:
+        if {mana::%victim%} > 0:
+            remove 1 from {mana::%victim%}
+            drop 1 of {Mana.Item} at location of victim

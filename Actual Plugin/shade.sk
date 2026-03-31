@@ -1,0 +1,379 @@
+every second:
+    loop all players:
+        if {resonate.effect::%loop-player%} is set:
+            if {resonate.timer::%loop-player%} is not 0:
+                remove 1 from {resonate.timer::%loop-player%}
+            else:
+                delete {resonate.effect::%loop-player%}
+                delete {resonate.timer::%loop-player%}
+                play sound "minecraft:block.amethyst_block.break" with volume 2 with pitch 2 at loop-player's location
+
+on damage:
+    if victim's tool or victim's offhand tool is {crystal.shade::%victim%::item}:
+        if {resonate.effect::%victim%} is set:
+            cancel event
+            set {_d} to damage * 1.5
+            apply {_d} to victim
+            set damage cause to "magic"
+            chance of 8%:
+                play sound "minecraft:entity.wither.hurt" with volume 1.25 with pitch 1.2 at victim's location
+                set {shocked.effect::%victim%} to true
+                wait 2 seconds
+                delete {shocked.effect::%victim%}
+
+on player move:
+    if {shocked.effect::%player%} is set:
+        cancel event
+
+every second:
+    loop all players:
+        if {purified.effect::%loop-player%} is set:
+            if {purified.timer::%loop-player%} is not 0:
+                remove 1 from {purified.timer::%loop-player%}
+            else:
+                delete {purified.effect::%loop-player%}
+                delete {purified.timer::%loop-player%}
+                play sound "minecraft:block.beacon.power_select" with volume 2 with pitch 1.25 at loop-player's location
+
+every second:
+    loop all players:
+        if {stardriven.effect::%loop-player%} is set:
+            if {stardriven.timer::%loop-player%} is not 0:
+                remove 1 from {stardriven.timer::%loop-player%}
+            else:
+                delete {stardriven.effect::%loop-player%}
+                delete {stardriven.timer::%loop-player%}
+                play sound "minecraft:entity.wither.break_block" with volume 1.25 with pitch 1.2 at loop-player's location
+
+on right click:
+    if player's tool is {crystal.shade::%player%::item}:
+        if {readytoresonate::%player%} is not set:
+            if {ShadeGroupCooldownShow::%player%} is not "<#de87f6>Ready!":
+                set {ShadeGroupCooldownShow::%player%} to "<#de87f6>Ready!"
+                set {readytoresonate::%player%} to true
+                wait 4.25 second
+                if {readytoresonate::%player%} is set:
+                    delete {readytoresonate::%player%}
+                    send "<#de87f6>You failed to apply Resonance to a player." to player
+                    set {resonate.effect::%player%} to true
+                    set {resonate.timer::%player%} to 20
+                    play sound "minecraft:block.amethyst_block.break" with volume 2 with pitch 2 at player's location
+                    set {ShadeGroupCooldownShow::%player%} to "45s"
+                    set {ShadeGroupCooldown::%player%} to 46
+
+on damage:
+    if attacker's tool is {crystal.shade::%attacker%::item}:
+        if {readytoresonate::%attacker%} is set:
+            if {ShadeGroupCooldown::%attacker%} is not set:
+                if {ShadeGroupCooldownShow::%attacker%} is "&bActive...":
+                    {crystal.disabled::%attacker%} is not set
+                    set {ShadeGroupCooldownShow::%attacker%} to "90s"
+                    set {ShadeGroupCooldown::%attacker%} to 91
+                    set {_dir} to vector from yaw victim's yaw and pitch -180
+                    set {_dir}.y to 0.65  # slight lift
+                    play sound "minecraft:block.amethyst_block.resonate" with volume 2 with pitch 2 at victim's location
+                    set velocity of victim to {_dir} * 0.5
+                    set {resonate.effect::%victim%} to true
+                    set {resonate.timer::%victim%} to 20
+                    loop 40 times:
+                        set {_locattacker} to location of attacker
+                        add 1 to y-coordinate of {_locattacker}
+                        set {_locvictim} to location of victim
+                        add 1 to y-coordinate of {_locvictim}
+                        draw the shape line from {_locattacker} to {_locvictim}:
+                            set event-shape's particle to dust particle using dustOption(rgb(113, 0, 189), 1) with force
+
+on right click on entity:
+    if player's tool is {crystal.shade::%player%::item}:
+        set {Fire.Crisp.Location::%player%} to location of clicked entity
+        set {ShadeGroupCooldownShow::%player%} to "&bActive..."
+        loop all players in radius 4 of clicked entity:
+            if loop-player is not player:
+                if {trusted::%loop-player%::%player%} is set:
+                    play sound "minecraft:block.honey_block.fall" with pitch 1.25 at loop-player's location
+                    set {purified.effect::%loop-player%} to true
+                    set {purified.timer::%loop-player%} to 30
+                else:
+                    if {stardriven.effect::%loop-player%} is not 2:
+                        add 1 to {stardriven.effect::%loop-player%}
+                        play sound "minecraft:entity.wither.shoot" with volume 1.25 with pitch 1.2 at loop-player's location
+                        set {stardriven.timer::%loop-player%} to 20
+        set {_fccircles::circle} to a circle of radius 0.75
+        set {_fccircles::smallcircle} to a circle of radius 1
+        set {_fccircles::smallcircle1} to a circle of radius 1.25
+        set {_fccircles::smallcircle2} to a circle of radius 1.5
+        set {_fccircles::smallcircle3} to a circle of radius 1.75
+        set {_fccircles::mediumcircle} to a circle of radius 2
+        set {_fccircles::mediumcircle1} to a circle of radius 2.25
+        set {_fccircles::mediumcircle2} to a circle of radius 2.5
+        set {_fccircles::mediumcircle3} to a circle of radius 2.75
+        set {_fccircles::largecircle} to a circle of radius 3
+        set {_fccircles::largecircle1} to a circle of radius 3.5
+        set {_fccircles::finalcircle} to a circle of radius 4
+
+        set particle of {_fccircles::circle} to dust particle using dustOption(rgb(186, 189, 0),1) with force
+        set particle of {_fccircles::smallcircle1} to dust particle using dustOption(rgb(186, 189, 0),1) with force
+        set particle of {_fccircles::smallcircle3} to dust particle using dustOption(rgb(186, 189, 0),1) with force
+        set particle of {_fccircles::mediumcircle1} to dust particle using dustOption(rgb(186, 189, 0),1) with force
+        set particle of {_fccircles::mediumcircle3} to dust particle using dustOption(rgb(186, 189, 0),1) with force
+        set particle of {_fccircles::largecircle1} to dust particle using dustOption(rgb(186, 189, 0),1) with force
+
+        set particle of {_fccircles::smallcircle} to dust particle using dustOption(rgb(214, 214, 214),1) with force
+        set particle of {_fccircles::smallcircle2} to dust particle using dustOption(rgb(214, 214, 214),1) with force
+        set particle of {_fccircles::mediumcircle} to dust particle using dustOption(rgb(214, 214, 214),1) with force
+        set particle of {_fccircles::mediumcircle2} to dust particle using dustOption(rgb(214, 214, 214),1) with force
+        set particle of {_fccircles::largecircle} to dust particle using dustOption(rgb(214, 214, 214),1) with force
+        set particle of {_fccircles::finalcircle} to dust particle using dustOption(rgb(214, 214, 214),1) with force
+
+        draw shapes {_fccircles::circle} at {Fire.Crisp.Location::%player%}
+        draw shapes {_fccircles::smallcircle} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::smallcircle1} at {Fire.Crisp.Location::%player%}
+        draw shapes {_fccircles::smallcircle2} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::smallcircle3} at {Fire.Crisp.Location::%player%}
+        draw shapes {_fccircles::mediumcircle} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::mediumcircle1} at {Fire.Crisp.Location::%player%}
+        draw shapes {_fccircles::mediumcircle2} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::mediumcircle3} at {Fire.Crisp.Location::%player%}
+        draw shapes {_fccircles::largecircle} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::largecircle1} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::finalcircle} at {Fire.Crisp.Location::%player%}
+        wait 1 tick
+        draw shapes {_fccircles::finalcircle} at {Fire.Crisp.Location::%player%}
+        set {ShadeGroupCooldown::%player%} to 91
+
+on right click:
+    if player's offhand tool is {crystal.shade::%player%::item}:
+        if {shadowplanactive::%player%} or {ShadowPlaneCooldown::%player%} is set:
+            stop
+        else:
+            if {-doublerightclick::%player%} is not set:
+                set {-doublerightclick::%player%} to true
+                wait 0.25 second
+                if {-doublerightclick::%player%} is set:
+                    delete {-doublerightclick::%player%}
+            else:
+                {crystal.disabled::%player%} is not set
+                push player forward at speed 1.5
+                set {_loc} to location of player
+                set {_loc2} to location of player
+                set {ShadowPlaneCooldownShow::%player%} to "&bActive..."
+                set {shadowplanactive::%player%} to true
+                play sound "minecraft:entity.wither.break_block" with volume 0.65 with pitch 1.25 at player's location
+                loop 100 times:
+                    add 0.0125 to y-coordinate of {_loc}
+                    set {_rV} to random vector
+                    draw 1 of dust using dustOption(rgb(149, 73, 250), 0.95) at {_loc} ~ ({_rV} / 2.5) with extra 1 with force
+                loop 100 times:
+                    add 0.0125 to y-coordinate of {_loc2}
+                    set {_rV} to random vector
+                    draw 1 of dust using dustOption(rgb(60, 0, 139), 0.95) at {_loc} ~ ({_rV} / 2.5) with extra 1 with force          
+                hide player
+                wait 7 seconds
+                reveal player
+                play sound "minecraft:entity.wither.break_block" with volume 0.65 with pitch 1.25 at player's location
+                set {ShadowPlaneCooldownShow::%player%} to "45s"
+                set {ShadowPlaneCooldown::%player%} to 46
+                delete {shadowplanactive::%player%}         
+
+on damage:
+    if victim's tool or victim's offhand tool is {crystal.shade::%victim%::item}:
+        chance of 15%:
+            {crystal.disabled::%victim%} is not set
+            set {_loc} to location of victim
+            set {_loc2} to location of victim
+            play sound "minecraft:entity.wither.break_block" with volume 0.65 with pitch 1.25 at victim's location
+            play sound "minecraft:block.beacon.deactivate" with volume 1.25 with pitch 1.25 at victim's location
+            loop 100 times:
+                add 0.0125 to y-coordinate of {_loc}
+                set {_rV} to random vector
+                draw 1 of dust using dustOption(rgb(149, 73, 250), 0.95) at {_loc} ~ ({_rV} / 2.5) with extra 1 with force
+            loop 100 times:
+                add 0.0125 to y-coordinate of {_loc2}
+                set {_rV} to random vector
+                draw 1 of dust using dustOption(rgb(60, 0, 139), 0.95) at {_loc} ~ ({_rV} / 2.5) with extra 1 with force
+            hide victim
+            wait 0.5 seconds
+            reveal victim
+
+on break:
+    if player's tool is {crystal.shade::%player%::item}:
+        if {ShadowStepCooldown::%player%} is not set:
+            if {teleportlocation::%player%} is not set:
+                {crystal.disabled::%player%} is not set
+                wait a tick
+                set {shadowstep.x::%player%} to floor(x-coordinate of event-block)
+                set {shadowstep.y::%player%} to floor(y-coordinate of event-block)
+                set {shadowstep.z::%player%} to floor(z-coordinate of event-block)
+                set {teleportinworld::%player%} to world of event-block
+                set {teleportlocation::%player%} to location of event-block
+                set {ShadowStepCooldownShow::%player%} to "<#7d58b5>%{shadowstep.x::%player%}%, %{shadowstep.y::%player%}%, %{shadowstep.z::%player%}%"
+                send "<#faedcb>You have set your shadow step location to %{ShadowStepCooldownShow::%player%}%" to player
+        else:
+            stop
+
+on left click:
+    if player's tool is {crystal.shade::%player%::item}:
+        if {ShadowStepCooldown::%player%} is not set:
+            if {teleportlocation::%player%} is set:
+                {crystal.disabled::%player%} is not set
+                play sound "minecraft:entity.wither.break_block" with volume 0.65 with pitch 1.25 at player's location
+                play sound "minecraft:entity.enderman.teleport" with volume 1 with pitch 1.5 at player's location
+                play sound "minecraft:entity.enderman.teleport" with volume 1 with pitch 1.5 at {teleportlocation::%player%}
+                teleport player to {teleportlocation::%player%}
+                wait 2 ticks
+                delete {shadowstep.x::%player%}
+                delete {shadowstep.y::%player%}
+                delete {shadowstep.z::%player%}
+                delete {teleportinworld::%player%}
+                delete {teleportlocation::%player%}
+                set {ShadowStepCooldown::%player%} to 76
+                set {ShadowStepCooldownShow::%player%} to "75s"
+
+on damage:
+    if attacker's tool is {crystal.shade::%attacker%::item}:
+        if {ShadowStepCooldown::%attacker%} is not set:
+            if {teleportlocation::%attacker%} is set:
+                {crystal.disabled::%attacker%} <= 0
+                {crystal.disabled::%attacker%} is not set
+                teleport victim to {teleportlocation::%attacker%}
+                play sound "minecraft:entity.wither.break_block" with volume 0.65 with pitch 1.25 at victim's location
+                play sound "minecraft:entity.enderman.teleport" with volume 1 with pitch 1.5 at victim's location
+                play sound "minecraft:entity.enderman.teleport" with volume 1 with pitch 1.5 at {teleportlocation::%attacker%}
+                wait 2 tick
+                delete {shadowstep.x::%attacker%}
+                delete {shadowstep.y::%attacker%}
+                delete {shadowstep.z::%attacker%}
+                delete {teleportinworld::%attacker%}
+                delete {teleportlocation::%attacker%}
+                set {ShadowStepCooldown::%attacker%} to 181
+                set {ShadowStepCooldownShow::%attacker%} to "180s"
+                set {crystal.disabled::%victim%} to true
+                add 5 to {crystal.disabled.timer::%victim%}
+            else:
+                send "<#faedcb>You have not set your shadow step location." to attacker
+
+command /debug:shaderemoveloc <player>:
+    permission: op
+    trigger:
+        set {ShadowStepCooldown::%player%} to 180
+        set {ShadowStepCooldownShow::%player%} to "180s"
+        delete {shadowstep.x::%arg-1%}
+        delete {shadowstep.y::%arg-1%}
+        delete {shadowstep.z::%arg-1%}
+        delete {teleportinworld::%arg-1%}
+        delete {teleportlocation::%arg-1%}
+
+every second:
+    loop all players:
+        if {crystal.disabled::%loop-player%} is set:
+            if {crystal.disabled::%loop-player%} <= 0:
+                remove 1 from {crystal.disabled::%loop-player%}
+            else:
+                set {crystal.disabled::%loop-player%} to 0
+
+every second:
+    loop all players:
+        if {ShadowPlaneCooldown::%loop-player%} is set:
+            if {ShadowPlaneCooldown::%loop-player%} is not 0:
+                remove 1 from {ShadowPlaneCooldown::%loop-player%}
+                set {ShadowPlaneCooldownShow::%loop-player%} to "%{ShadowPlaneCooldown::%loop-player%}%s"
+            else:
+                delete {ShadowPlaneCooldown::%loop-player%}
+                set {ShadowPlaneCooldownShow::%loop-player%} to "&aReady!"
+        if {ShadeGroupCooldown::%loop-player%} is set:
+            if {ShadeGroupCooldown::%loop-player%} is not 0:
+                remove 1 from {ShadeGroupCooldown::%loop-player%}
+                set {ShadeGroupCooldownShow::%loop-player%} to "%{ShadeGroupCooldown::%loop-player%}%s"
+            else:
+                delete {ShadeGroupCooldown::%loop-player%}
+                set {ShadeGroupCooldownShow::%loop-player%} to "&aReady!"
+        if {ShadowStepCooldown::%loop-player%} is set:
+            if {ShadowStepCooldown::%loop-player%} is not 0:
+                remove 1 from {ShadowStepCooldown::%loop-player%}
+                set {ShadowStepCooldownShow::%loop-player%} to "%{ShadowStepCooldown::%loop-player%}%s"
+            else:
+                delete {ShadowStepCooldown::%loop-player%}
+                set {ShadowStepCooldownShow::%loop-player%} to "&aReady!"
+
+every tick:
+    loop all players:
+        if loop-player's tool or loop-player's offhand tool is {crystal.shade::%loop-player%::item}:
+            if {crystal.disabled::%loop-player%} is not set:
+                send actionbar "&c%{ShadowStepCooldownShow::%loop-player%}% &7| &c%{ShadowPlaneCooldownShow::%loop-player%}% &7| &C%{ShadeGroupCooldownShow::%loop-player%}%" to loop-player
+            else:
+                send actionbar "<#b389dd>&k??<#b389dd>s &7| <#ffecbb>🔒 &7| <#b389dd>&k??<#b389dd>s" to loop-player
+
+every 0.5 second:
+    loop all players:
+        if {resonate.effect::%loop-player%} is set:
+            set {_loc} to loop-player's location
+            loop 100 times:
+                add 0.0135 to y-coordinate of {_loc}
+                set {_rV} to random vector
+                draw 1 of dust using dustOption(rgb(11, 0, 163), 0.65) at {_loc} ~ ({_rV} / 1.75) with extra 1 with force
+every tick:
+    loop all players:
+        if {resonate.effect::%loop-player%} or {shadowplanactive::%loop-player%} is set:
+            draw 1 of dust using dustOption(rgb(84, 47, 185), 1.65) at loop-player's location with extra 1 with force
+
+every 0.5 second:
+    loop all players:
+        if {purified.effect::%loop-player%} is set:
+            set {_loc} to loop-player's location
+            set {_loc2} to loop-player's location
+            loop 100 times:
+                add 0.0145 to y-coordinate of {_loc}
+                set {_rV} to random vector
+                draw 1 of dust using dustOption(rgb(247, 247, 247), 0.65) at {_loc} ~ ({_rV} / 2.65) with extra 1 with force
+            loop 100 times:
+                add 0.0145 to y-coordinate of {_loc2}
+                set {_rV} to random vector
+                draw 1 of dust using dustOption(rgb(248, 228, 48), 0.65) at {_loc2} ~ ({_rV} / 2.65) with extra 1 with force
+
+every tick:
+    loop all players:
+        if {purified.effect::%loop-player%} is set:
+            set {_loc} to location of loop-player
+            add 2.15 to y-coordinate of {_loc}
+            draw the shape (a circle with radius 0.25) at {_loc}:
+                set event-shape's particle to dust particle using dustOption(rgb(248, 228, 48), 0.75)
+            draw the shape (a circle with radius 0.25) at {_loc}:
+                set event-shape's particle to dust particle using dustOption(rgb(247, 247, 247), 0.75)
+
+every tick:
+    loop all players:
+        if {stardriven.effect::%loop-player%} is 1:
+            apply ambient slowness 1 without particles to loop-player for 2 ticks replacing the existing effect
+            add loop-player to team named "Stardriven"
+            set team color of team of loop-player to dark purple
+            apply ambient glowing without particles to loop-player for 2 ticks replacing the existing effect
+        else if {stardriven.effect::%loop-player%} is 2:
+            apply ambient slowness 2 without particles to loop-player for 2 ticks replacing the existing effect
+            add loop-player to team named "Stardriven"
+            set team color of team of loop-player to dark purple
+            apply ambient glowing without particles to loop-player for 2 ticks replacing the existing effect
+
+on damage:
+    if victim's tool or victim's offhand tool is {crystal.shade::%victim%::item}:
+        if {stardriven.effect::%attacker%} is set:
+            cancel event
+            set {_d} to damage / 1.5
+            damage victim by {_d} with damage cause "potion"
+
+on damage:
+    if {stardriven.effect::%victim%} is 1:
+        chance of 5%:
+            cancel event
+            set {_d} to damage * 2
+            apply {_d} to victim with damage cause "potion"
+    if {stardriven.effect::%victim%} is 2:
+        chance of 10%:
+            cancel event
+            set {_d} to damage * 1.75
+            apply {_d} to victim with damage cause "potion"

@@ -1,0 +1,520 @@
+on load:
+    set {crystal.shade::item} to echo shard named "<#b389dd>&lsʜᴀᴅᴇ <#faedcb>sʜᴀʀᴅ" with lore "&f&lᴄᴏɴᴛʀᴏʟ ᴛʜᴇ ᴛɪᴅᴇs ᴏғ ᴛʜᴇ ᴄᴏsᴍᴏs" and "&8(&6Mana: %{mana::%player%}%&8)" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Ghostly" and "&7- Phasing" and "&7- Spectral Interference" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#5a3198>Shadow Plane" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#7623b1>sʜᴀᴅᴏᴡ sᴛᴇᴘ" and "&7- <#e43a96>ʀ<#db3fa0>ᴇ<#d144aa>s<#c849b4>ᴏ<#be4fbf>ɴ<#b554c9>ᴀ<#ab59d3>ɴ<#a25edd>ᴄ<#9863e7>ᴇ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#aaaaaa>ᴍ<#aeaca6>ᴏ<#b3aea2>ᴏ<#b7b09e>ɴ<#bbb29a>ʟ<#c0b495>ɪ<#c4b691>ᴛ <#cdba89>ᴘ<#d1bc85>ᴜ<#d5be81>ʀ<#d9c07d>ɪ<#dec279>ғ<#e2c475>ɪ<#e6c671>ᴄ<#ebc86c>ᴀ<#efca68>ᴛ<#f3cc64>ɪ<#f8ce60>ᴏ<#fcd05c>ɴ" with all item flags
+    set {crystal.speed::item} to echo shard named "<#f8e574>&lsᴘᴇᴇᴅ <#faedcb>sʜᴀʀᴅ" with lore "&f&lʙᴇ ᴍᴏʀᴇ ᴀɢɪʟᴇ ᴛʜᴀɴ ᴀ sᴛᴏʀᴍ" and "&8(&6Mana: %{mana::%player%}%&8)" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Tireless" and "&7- Speed" and "&7- Enchants Efficiency" and "&7- Enchants Soul Speed" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#fdff88>Quick Pace" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#cecf8a>sʟᴏᴛʜs sᴇᴅᴀᴛɪᴠᴇ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#eef114>ᴠ<#e8ef26>ᴇ<#e1ed38>ʟ<#dbeb4a>ᴏ<#d5e95c>ᴄ<#cee76e>ɪ<#c8e580>ᴛ<#c2e393>ʏ <#b5dfb7>ʙ<#afddc9>ᴏ<#a9dbdb>ᴏ<#a2d9ed>s<#9cd7ff>ᴛ" with all item flags
+    set {crystal.flow::item} to echo shard named "<#cfecfa>&lғʟᴏᴡ <#faedcb>sʜᴀʀᴅ"  with lore "&f&lʙʟᴏᴡ ᴛʜᴇᴍ ʙᴀᴄᴋ ʟɪᴋᴇ ᴀ ʙʀᴇᴇᴢᴇ" and "&8(&6Mana: %{mana::%player%}%&8)" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Weaver" and "&7- No Fall Damage" and "&7- Enchants Feather Falling" and "&7- Enchants Wind Burst" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#d2d2d2>Double Jump" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#999999>ᴅᴀsʜ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#e7e7e7>ʙ<#dedede>ʟ<#d5d5d5>ᴏ<#cccccc>ᴡ<#c2c2c2>ʙ<#b9b9b9>ᴀ<#b0b0b0>ᴄ<#a7a7a7>ᴋ" with all item flags
+    set {crystal.oceanic::item} to echo shard named "<#007fbc>&lᴏᴄᴇᴀɴɪᴄ <#faedcb>sʜᴀʀᴅ"  with lore "&f&lsɪɴᴋ ᴛʜᴇᴍ ᴅᴏᴡɴ ᴛɪʟʟ ᴛʜᴇ ᴅʀᴏᴡɴ" and "&8(&6Mana: %{mana::%player%}%&8)" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Anaerobic Respiration" and "&7- Underwater Sight" and "&7- Homeland" and "&7- Pressure" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#5cbdec>Wave Rider" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#ffffff>ɢ<#e9f8ff>ᴇ<#d3f1ff>ʏ<#bceaff>s<#a6e3ff>ᴇ<#90dcff>ʀ" and "&7- <#fce45c>ᴘ<#eae377>ᴜ<#d8e192>ʀ<#c6e0ae>ɪ<#b4dfc9>ғ<#a2dde4>ɪ<#90dcff>ᴇ<#7cd0f8>ᴅ <#54b7eb>ᴀ<#40abe4>ǫ<#2c9ede>ᴜ<#1892d7>ᴀ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#9edbf8>ᴡ<#8fceee>ʜ<#7fc1e4>ɪ<#70b4da>ʀ<#61a7d0>ʟ<#5199c5>ᴘ<#428cbb>ᴏ<#327fb1>ᴏ<#2372a7>ʟ" and "&7- <#4498db>ғ<#419bd8>ʟ<#3f9ed5>ᴀ<#3ca2d2>s<#3aa5cf>ʜ <#34abca>ғ<#32aec7>ʟ<#2fb2c4>ᴏ<#2db5c1>ᴏ<#2ab8be>ᴅ" with all item flags
+    set {crystal.flame::item} to echo shard named "<#f3c955>&lғʟᴀᴍᴇ <#faedcb>sʜᴀʀᴅ"  with lore "&f&lsᴄᴏʀᴄʜ ᴛʜᴇᴍ ᴜɴᴛɪʟ ᴛʜᴇʏ'ʀᴇ ᴀsʜᴇs" and "&8(&6Mana: %{mana::%player%}%&8)" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Fire Resistance" and "&7- Volcanic" and "&7- Enchants Fire Aspect" and "&7- Enchants Flame" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#85681a>Scorched" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#796c4b>ᴍ<#81754a>ᴇ<#897e4a>ᴛ<#918749>ᴇ<#999148>ᴏ<#a09a47>ʀ<#a8a347>ɪ<#b0ac46>ᴛ<#b8b545>ᴇ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#c89712>ᴇ<#cd9220>ʀ<#d28e2f>ᴜ<#d7893d>ᴘ<#db854c>ᴛ<#e0805a>ɪ<#e57c69>ᴏ<#ea7777>ɴ" with all item flags
+    set {crystal.metallic::item} to echo shard named "<#6d6d6d>&lᴍᴇᴛᴀʟʟɪᴄ <#faedcb>sʜᴀʀᴅ"  with lore "&f&lᴄʟᴀɴᴋᴇʀs ᴄᴀɴᴛ ᴄᴏᴍᴘᴀʀᴇ" and "&8(&6Mana: %{mana::%player%}%&8)" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Metal Frame" and "&7- Natural Charge" and "&7- Magnetic Pull" and "&7- Enchants Protection" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#929292>R<#8d8d8d>e<#878787>i<#828282>n<#7c7c7c>f<#777777>o<#717171>r<#6c6c6c>c<#666666>e" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#fcd05c>ᴇ<#efd265>ʟ<#e2d36e>ᴇ<#d5d576>ᴄ<#c8d67f>ᴛ<#bbd888>ʀ<#aed991>ɪ<#a0db99>ᴄ <#86deab>ᴘ<#79dfb4>ᴜ<#6ce1bc>s<#5fe2c5>ʜ" and "&7- <#838383>ɴ<#868282>ᴜ<#898181>ᴍ<#8b8080>ʙ<#8e7f7f>ᴇ<#917e7e>ᴅ <#977b7b>ᴅ<#997a7a>ᴏ<#9c7979>ᴡ<#9f7878>ɴ" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#5fe2c5>ʙ<#69e2c1>ᴀ<#73e1bd>ᴛ<#7de1b8>ᴛ<#87e1b4>ᴇ<#91e0b0>ʀ<#9be0ac>ʏ <#afdfa4>ᴅ<#b9df9f>ɪ<#c3de9b>s<#cdde97>ᴄ<#d7de93>ʜ<#e1dd8f>ᴀ<#ebdd8a>ʀ<#f5dc86>ɢ<#ffdc82>ᴇ" and "&7- <#e25f5f>ɴ<#df5858>ᴇ<#dd5151>ɢ<#da4b4b>ᴀ<#d84444>ᴛ<#d53d3d>ɪ<#d33636>ᴠ<#d03030>ᴇ <#cb2222>ᴇ<#c81b1b>ɴ<#c61414>ᴇ<#c30e0e>ʀ<#c10707>ɢ<#be0000>ʏ" with all item flags
+    set {crystal.strength::item} to echo shard named "<#9b0000>&lsᴛʀᴇɴɢᴛʜ <#faedcb>sʜᴀʀᴅ"  with lore "&f&lᴄʀᴇᴀᴛᴏʀ ᴏғ ᴀ ᴏɴᴇ-ᴍᴀɴ ᴀʀᴍʏ" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Strength" and "&7- Bleeding" and "&7- Beserk" and "&7- Enchants Sharpness" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#c84949>Instinct" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#dd8989>ʙ<#d77e7e>ʟ<#d17272>ᴏ<#ca6767>ᴏ<#c45b5b>ᴅ<#be5050>ᴛ<#b84545>ʜ<#b23939>ᴏ<#ab2e2e>ʀ<#a52222>ɴ<#9f1717>s" and "&7- <#ff6565>ʜ<#fb5e5e>ᴜ<#f65757>ɴ<#f24f4f>ᴛ<#ee4848>ᴇ<#ea4141>ʀ<#e53a3a>s <#dd2b2b>ᴘ<#d82424>ʀ<#d41d1d>ᴏ<#d01616>ᴡ<#cc0e0e>ᴇ<#c70707>s<#c30000>s" and "" and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#f39595>ғ<#ec8b8b>ʀ<#e48181>ᴀ<#dd7777>ᴄ<#d56d6d>ᴛ<#ce6363>ᴜ<#c65959>ʀ<#bf4f4f>ᴇ" with all item flags
+    set {crystal.greed::item} to echo shard named "<#00a404>&lɢʀᴇᴇᴅ <#faedcb>sʜᴀʀᴅ"  with lore "&f&lʜᴏᴡ ᴛʜᴇ ᴡᴀʏ sɪɴs ᴄᴏɴsᴜᴍᴇ ᴛʜᴇ ᴜɴʟᴜᴄᴋʏ" and "" and "<#faedcb>ᴘᴀssɪᴠᴇs &8→" and "&7- Lowered Trades" and "&7- Lucky" and "&7- Enchants Mending" and "&7- Enchants Fortune" and "&7- Enchants Looting" and "&7- 1.5x XP" and "&7- Extra Armor Damage" and "&7- Bonus Ores" and "" and "<#9bc6fd>&lᴀʙɪʟɪᴛʏ &8→" and "&7- <#20db25>Slots" and "" and "<#4498db>&lᴘᴏᴡᴇʀs &8→" and "" and "<#a43838>&lsᴏʟᴏ ᴘᴏᴡᴇʀs" and "&7- <#a5cf8c>ᴇ<#a0ce85>ᴠ<#9cce7d>ᴇ<#97cd76>ʀ<#92cd6f>ʟ<#8dcc67>ᴀ<#89cc60>s<#84cb59>ᴛ<#7fcb52>ɪ<#7aca4a>ɴ<#76c943>ɢ <#6cc834>ɢ<#67c82d>ʀ<#63c726>ᴇ<#5ec71e>ᴇ<#59c617>ᴅ" and " " and "<#74c880>&lɢʀᴏᴜᴘ ᴘᴏᴡᴇʀs" and "&7- <#318300>ᴛ<#598523>ᴀ<#808846>ɪ<#a88a69>ɴ<#cf8c8c>ᴛ" with all item flags
+    enchant {crystal.shade::item}, {crystal.speed::item}, {crystal.flow::item}, {crystal.oceanic::item}, {crystal.flame::item}, {crystal.metallic::item}, {crystal.strength::item}, {crystal.greed::item} with curse of vanishing 1
+    set {_Bliss.Trader} to player head named "<#4498db>§lᴛʀᴀᴅᴇʀ" with lore "§7ʀɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ᴄʜᴀɴɢᴇ ᴛʏᴘᴇ" and "" and "§cᴡᴀʀɴɪɴɢ: ᴜꜱɪɴɢ ᴛʜɪꜱ ᴡɪʟʟ ʟᴏꜱᴇ ʏᴏᴜʀ ᴄᴜʀʀᴇɴᴛ sʜᴀʀᴅ"
+    set {_bliss.trader.nbt} to "{""minecraft:profile"":{id:[I;-1211027,5318,141349,-10636],properties:[{name:""textures"",""value"":""eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDk5MmU0YThmNDNjNzdhYzJlMmQ3OTJkOTYwNGY2MWYzNDM4N2M4NzdhYmEzNzEyZTQwNDdiNzQwYzU3OCJ9fX0=""}]}}"
+    set {Bliss.Trader} to {_Bliss.Trader} with nbt compound of {_bliss.trader.nbt}
+    set {Mana.Item} to potion named "<#91f6fa>ʟɪǫᴜɪғɪᴇᴅ ᴍᴀɴᴀ" with lore "&fEssence of the shards" and "" and "<#2ade78>ᴜsᴇ ᴛo ʀᴇsᴛᴏʀᴇ ᴀ ᴘɪᴇᴄᴇ ᴏғ ᴘᴏᴡᴇʀ" with all item flags
+    color {Mana.Item} rgb(113, 212, 204)
+    loop all players:
+        if {mana::%loop-player%} is not set:
+            set {mana::%loop-player%} to 5
+        setCrystalItems(loop-player)
+
+on respawn:
+    if {mana::%player%} is not set:
+        set {mana::%player%} to 5
+    setCrystalItems(player)
+    if {gem::%player%} is 1:
+        give {crystal.shade::%player%::item} to player
+    if {gem::%player%} is 2:
+        give {crystal.speed::%player%::item} to player
+    if {gem::%player%} is 3:
+        give {crystal.flow::%player%::item} to player
+    if {gem::%player%} is 4:
+        give {crystal.oceanic::%player%::item} to player
+    if {gem::%player%} is 5:
+        give {crystal.flame::%player%::item} to player
+    if {gem::%player%} is 6:
+        give {crystal.metallic::%player%::item} to player
+    if {gem::%player%} is 7:
+        give {crystal.strength::%player%::item} to player
+    if {gem::%player%} is 8:
+        give {crystal.greed::%player%::item} to player
+
+on join:
+    if {mana::%player%} is not set:
+        set {mana::%player%} to 5
+    setCrystalItems(player)
+    if {joinedBefore::%player%} is not set:
+        set {joinedBefore::%player%} to true
+        remove {crystal.shade::%player%::item}, {crystal.speed::%player%::item}, {crystal.flow::%player%::item}, {crystal.oceanic::%player%::item}, {crystal.flame::%player%::item}, {crystal.metallic::%player%::item}, {crystal.strength::%player%::item}, {crystal.greed::%player%::item} from player
+        remove 1 player head from player
+        set {gem::%player%} to random integer between 1 and 8
+        if {gem::%player%} is 1:
+            send "<#faedcb>You have traded your current shard to <#b389dd>&lsʜᴀᴅᴇ<#faedcb>!" to player
+            give {crystal.shade::%player%::item} to player
+        if {gem::%player%} is 2:
+            send "<#faedcb>You have traded your current shard to <#f8e574>&lsᴘᴇᴇᴅ<#faedcb>!" to player
+            give {crystal.speed::%player%::item} to player
+        if {gem::%player%} is 3:
+            send "<#faedcb>You have traded your current shard to <#cfecfa>&lғʟᴏᴡ<#faedcb>!" to player
+            give {crystal.flow::%player%::item} to player
+        if {gem::%player%} is 4:
+            send "<#faedcb>You have traded your current shard to <#007fbc>&lᴏᴄᴇᴀɴɪᴄ<#faedcb>!" to player
+            give {crystal.oceanic::%player%::item} to player
+        if {gem::%player%} is 5:
+            send "<#faedcb>You have traded your current shard to <#f3c955>&lғʟᴀᴍᴇ<#faedcb>!" to player
+            give {crystal.flame::%player%::item} to player
+        if {gem::%player%} is 6:
+            send "<#faedcb>You have traded your current shard to <#6d6d6d>&lᴍᴇᴛᴀʟʟɪᴄ<#faedcb>!" to player
+            give {crystal.metallic::%player%::item} to player
+        if {gem::%player%} is 7:
+            send "<#faedcb>You have traded your current shard to <#9b0000>&lsᴛʀᴇɴɢᴛʜ<#faedcb>!" to player
+            give {crystal.strength::%player%::item} to player
+        if {gem::%player%} is 8:
+            give {crystal.greed::%player%::item} to player
+            send "<#faedcb>You have traded your current shard to <#00a404>&lɢʀᴇᴇᴅ<#faedcb>!" to player
+
+every tick:
+    loop all players:
+        {crystal.disabled::%loop-player%} is not set
+
+        if any:
+            lore of loop-player's tool contains "&f&lʙᴇ ᴍᴏʀᴇ ᴀɢɪʟᴇ ᴛʜᴀɴ ᴀ sᴛᴏʀᴍ"
+            lore of loop-player's offhand tool contains "&f&lʙᴇ ᴍᴏʀᴇ ᴀɢɪʟᴇ ᴛʜᴀɴ ᴀ sᴛᴏʀᴍ"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is wooden pickaxe
+                    loop-item is stone pickaxe
+                    loop-item is iron pickaxe
+                    loop-item is diamond pickaxe
+                    loop-item is netherite pickaxe
+                    loop-item is wooden axe
+                    loop-item is stone axe
+                    loop-item is iron axe
+                    loop-item is diamond axe
+                    loop-item is netherite axe
+                then:
+                    if loop-item is not enchanted with efficiency:
+                        enchant loop-item with efficiency 4
+                if any:
+                    loop-item is leather leggings
+                    loop-item is chainmail leggings
+                    loop-item is iron leggings
+                    loop-item is diamond leggings
+                    loop-item is netherite leggings
+                then:
+                    if loop-item is not enchanted with swift sneak:
+                        enchant loop-item with swift sneak 2
+                if any:
+                    loop-item is leather boots
+                    loop-item is chainmail boots
+                    loop-item is iron boots
+                    loop-item is diamond boots
+                    loop-item is netherite boots
+                then:
+                    if loop-item is not enchanted with soul speed:
+                        enchant loop-item with soul speed 2
+        if any:
+            lore of loop-player's tool contains "&f&lʙʟᴏᴡ ᴛʜᴇᴍ ʙᴀᴄᴋ ʟɪᴋᴇ ᴀ ʙʀᴇᴇᴢᴇ"
+            lore of loop-player's offhand tool contains "&f&lʙʟᴏᴡ ᴛʜᴇᴍ ʙᴀᴄᴋ ʟɪᴋᴇ ᴀ ʙʀᴇᴇᴢᴇ"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is leather boots
+                    loop-item is chainmail boots
+                    loop-item is iron boots
+                    loop-item is diamond boots
+                    loop-item is netherite boots
+                then:
+                    if loop-item is not enchanted with feather falling:
+                        enchant loop-item with feather falling 4
+                        
+                if any:
+                    loop-item is mace
+                    loop-item is mace
+                then:
+                    if loop-item is not enchanted with wind burst:
+                        enchant loop-item with wind burst 1
+
+        if any:
+            lore of loop-player's tool contains "&f&lsɪɴᴋ ᴛʜᴇᴍ ᴅᴏᴡɴ ᴛɪʟʟ ᴛʜᴇ ᴅʀᴏᴡɴ"
+            lore of loop-player's offhand tool contains "&f&lsɪɴᴋ ᴛʜᴇᴍ ᴅᴏᴡɴ ᴛɪʟʟ ᴛʜᴇ ᴅʀᴏᴡɴ"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is leather helmet
+                    loop-item is chainmail helmet
+                    loop-item is iron helmet
+                    loop-item is diamond helmet
+                    loop-item is netherite helmet
+                then:
+                    if all:
+                        loop-item is not enchanted with respiration
+                        loop-item is not enchanted with aqua affinity
+                    then:
+                        enchant loop-item with respiration 2
+                        enchant loop-item with aqua affinity
+                if any:
+                    loop-item is leather boots
+                    loop-item is chainmail boots
+                    loop-item is iron boots
+                    loop-item is diamond boots
+                    loop-item is netherite boots
+                then:
+                    if loop-item is not enchanted with depth strider:
+                        enchant loop-item with depth strider 3
+
+        if any:
+            lore of loop-player's tool contains "&f&lsᴄᴏʀᴄʜ ᴛʜᴇᴍ ᴜɴᴛɪʟ ᴛʜᴇʏ'ʀᴇ ᴀsʜᴇs"
+            lore of loop-player's offhand tool contains "&f&lsᴄᴏʀᴄʜ ᴛʜᴇᴍ ᴜɴᴛɪʟ ᴛʜᴇʏ'ʀᴇ ᴀsʜᴇs"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is bow
+                    loop-item is crossbow
+                then:
+                    if loop-item is not enchanted with flame:
+                        enchant loop-item with flame
+                if any:
+                    loop-item is wooden sword
+                    loop-item is stone sword
+                    loop-item is iron sword
+                    loop-item is diamond sword
+                    loop-item is netherite sword
+                then:
+                    if loop-item is not enchanted with fire aspect:
+                        enchant loop-item with fire aspect 2
+
+        if any:
+            lore of loop-player's tool contains "&f&lᴄʟᴀɴᴋᴇʀs ᴄᴀɴᴛ ᴄᴏᴍᴘᴀʀᴇ"
+            lore of loop-player's offhand tool contains "&f&lᴄʟᴀɴᴋᴇʀs ᴄᴀɴᴛ ᴄᴏᴍᴘᴀʀᴇ"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is leather boots
+                    loop-item is chainmail boots
+                    loop-item is iron boots
+                    loop-item is diamond boots
+                    loop-item is netherite boots
+                    loop-item is leather leggings
+                    loop-item is chainmail leggings
+                    loop-item is iron leggings
+                    loop-item is diamond leggings
+                    loop-item is netherite leggings
+                    loop-item is leather chestplate
+                    loop-item is chainmail chestplate
+                    loop-item is iron chestplate
+                    loop-item is diamond chestplate
+                    loop-item is netherite chestplate
+                    loop-item is leather helmet
+                    loop-item is chainmail helmet
+                    loop-item is iron helmet
+                    loop-item is diamond helmet
+                    loop-item is netherite helmet
+                then:
+                    if loop-item is not enchanted with protection:
+                        enchant loop-item with protection 2
+
+        if any:
+            lore of loop-player's tool contains "&f&lᴄʀᴇᴀᴛᴏʀ ᴏғ ᴀ ᴏɴᴇ-ᴍᴀɴ ᴀʀᴍʏ"
+            lore of loop-player's offhand tool contains "&f&lᴄʀᴇᴀᴛᴏʀ ᴏғ ᴀ ᴏɴᴇ-ᴍᴀɴ ᴀʀᴍʏ"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is wooden sword
+                    loop-item is stone sword
+                    loop-item is iron sword
+                    loop-item is diamond sword
+                    loop-item is netherite sword
+                    loop-item is wooden axe
+                    loop-item is stone axe
+                    loop-item is iron axe
+                    loop-item is diamond axe
+                    loop-item is netherite axe
+                then:
+                    if loop-item is not enchanted with sharpness:
+                        enchant loop-item with sharpness 3
+
+        if any:
+            lore of loop-player's tool contains "&f&lʜᴏᴡ ᴛʜᴇ ᴡᴀʏ sɪɴs ᴄᴏɴsᴜᴍᴇ ᴛʜᴇ ᴜɴʟᴜᴄᴋʏ"
+            lore of loop-player's offhand tool contains "&f&lʜᴏᴡ ᴛʜᴇ ᴡᴀʏ sɪɴs ᴄᴏɴsᴜᴍᴇ ᴛʜᴇ ᴜɴʟᴜᴄᴋʏ"
+        then:
+            loop all items in loop-player's inventory:
+                if any:
+                    loop-item is wooden sword
+                    loop-item is stone sword
+                    loop-item is iron sword
+                    loop-item is diamond sword
+                    loop-item is netherite sword
+                then:
+                    if loop-item is not enchanted with mending:
+                        enchant loop-item with mending
+                    if loop-item is not enchanted with looting:
+                        enchant loop-item with looting 3
+                if any:
+                    loop-item is wooden axe
+                    loop-item is stone axe
+                    loop-item is iron axe
+                    loop-item is diamond axe
+                    loop-item is netherite axe
+                then:
+                    if loop-item is not enchanted with mending:
+                        enchant loop-item with mending
+                if any:
+                    loop-item is wooden pickaxe
+                    loop-item is stone pickaxe
+                    loop-item is iron pickaxe
+                    loop-item is diamond pickaxe
+                    loop-item is netherite pickaxe
+                then:
+                    if loop-item is not enchanted with mending:
+                        enchant loop-item with mending
+                    if loop-item is not enchanted with fortune:
+                        enchant loop-item with fortune 3
+                if any:
+                    loop-item is leather boots
+                    loop-item is chainmail boots
+                    loop-item is iron boots
+                    loop-item is diamond boots
+                    loop-item is netherite boots
+                    loop-item is leather leggings
+                    loop-item is chainmail leggings
+                    loop-item is iron leggings
+                    loop-item is diamond leggings
+                    loop-item is netherite leggings
+                    loop-item is leather chestplate
+                    loop-item is chainmail chestplate
+                    loop-item is iron chestplate
+                    loop-item is diamond chestplate
+                    loop-item is netherite chestplate
+                    loop-item is leather helmet
+                    loop-item is chainmail helmet
+                    loop-item is iron helmet
+                    loop-item is diamond helmet
+                    loop-item is netherite helmet
+                    loop-item is crossbow
+                    loop-item is bow
+                then:
+                    if loop-item is not enchanted with mending:
+                        enchant loop-item with mending
+
+every tick:
+    loop all players:
+        {crystal.disabled::%loop-player%} is not set
+        if loop-player's tool or loop-player's offhand tool is {crystal.shade::%loop-player%::item}:
+            apply ambient invisibility 1 without particles to loop-player for 2 ticks replacing the existing effect
+            if {shadowplaneactive::%loop-player%} is set:
+                apply ambient speed 3 without particles to loop-player for 2 ticks replacing the existing effect
+                draw 1 of dust using dustOption(rgb(149, 73, 250), 0.95) at location of loop-player with extra 1 with force
+        if loop-player's tool or loop-player's offhand tool is {crystal.speed::%loop-player%::item}:
+            if {quickpaceactive::%loop-player%} is not set:
+                apply ambient speed 2 without particles to loop-player for 2 ticks replacing the existing effect
+                apply ambient haste 2 without particles to loop-player for 2 ticks replacing the existing effect
+            else:
+                apply ambient speed 4 without particles to loop-player for 2 ticks replacing the existing effect
+                apply ambient haste 10 without particles to loop-player for 2 ticks replacing the existing effect
+            remove slowness from loop-player
+            remove mining fatigue from loop-player
+        if loop-player's tool or loop-player's offhand tool is {crystal.flow::%loop-player%::item}:
+            apply ambient weaving 1 without particles to loop-player for 2 ticks replacing the existing effect
+        if loop-player's tool or loop-player's offhand tool is {crystal.oceanic::%loop-player%::item}:
+            apply ambient water breathing 1 without particles to loop-player for 2 ticks replacing the existing effect
+            apply ambient dolphins grace 20 without particles to loop-player for 2 ticks replacing the existing effect
+            apply ambient conduit power 1 without particles to loop-player for 2 ticks replacing the existing effect
+        if loop-player's tool or loop-player's offhand tool is {crystal.flame::%loop-player%::item}:
+            apply ambient fire resistance 1 without particles to loop-player for 2 ticks replacing the existing effect
+            if loop-player is burning:
+                apply ambient strength 2 without particles to loop-player for 2 ticks replacing the existing effect
+                apply ambient resistance 1 without particles to loop-player for 2 ticks replacing the existing effect
+        if loop-player's tool or loop-player's offhand tool is {crystal.metallic::%loop-player%::item}:
+            apply ambient resistance 1 without particles to loop-player for 2 ticks replacing the existing effect
+        if loop-player's tool or loop-player's offhand tool is {crystal.strength::%loop-player%::item}:
+            apply ambient strength 2 without particles to loop-player for 2 ticks replacing the existing effect
+        if loop-player's tool or loop-player's offhand tool is {crystal.greed::%loop-player%::item}:
+            apply ambient hero of the village 20 without particles to loop-player for 2 ticks replacing the existing effect
+            apply ambient luck 6 without particles to loop-player for 2 ticks replacing the existing effect
+
+on drop:
+    if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+        cancel event
+
+on inventory click:
+	if type of player's current inventory is chest inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is barrel inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is workbench inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is ender chest inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is loom inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is hopper inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is merchant inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is new smithing table:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is a jukebox:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is beacon inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is shulker box inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is lectern inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is villager inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is a smoker inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is a brewing stand inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is grindstone inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is furnace inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is blast furnace inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is upgrade gear:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is composter inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is an enchanting table inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is dropper inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is cartography table inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is upgrade gear table:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is dispenser inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is stonecutter inventory:
+		if lore of event-player's tool contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+	if type of player's current inventory is anvil inventory:
+		if lore of event-item contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+		if lore of slot hotbar button of player's inventory contains "<#faedcb>ᴘᴀssɪᴠᴇs &8→":
+			cancel event
+
+command /crystal:cooldownreset [<player>]:
+    permission: op
+    trigger:
+        if arg-1 is set:
+            delete {DashCooldown::%arg-1%}
+            delete {DoubleJumpCooldown::%arg-1%}
+            delete {BlowbackCooldown::%arg-1%}
+            delete {SlothsSedativeCooldown::%arg-1%}
+            delete {QuickPaceCooldown::%arg-1%}
+            delete {VelocityBoostCooldown::%arg-1%}
+            delete {ShadowStepCooldown::%arg-1%}
+            delete {ShadowPlaneCooldown::%arg-1%}
+            delete {ShadeGroupCooldown::%arg-1%}
+
+            set {DashCooldownShow::%arg-1%} to "&aReady!"
+            set {DoubleJumpCooldownShow::%arg-1%} to "&aReady!"
+            set {BlowbackCooldownShow::%arg-1%} to "&aReady!"
+            set {QuickPaceCooldownShow::%arg-1%} to "&aReady!"
+            set {VelocityBoostCooldownShow::%arg-1%} to "&aReady!"
+            set {SlothsSedativeCooldownShow::%arg-1%} to "&aReady!"
+            set {ShadowStepCooldownShow::%arg-1%} to "&aReady!"
+            set {ShadowPlaneCooldownShow::%arg-1%} to "&aReady!"
+            set {ShadeGroupCooldownShow::%arg-1%} to "&aReady!"
+        else:
+            delete {DashCooldown::%player%}
+            delete {DoubleJumpCooldown::%player%}
+            delete {BlowbackCooldown::%player%}
+            delete {SlothsSedativeCooldown::%player%}
+            delete {QuickPaceCooldown::%player%}
+            delete {VelocityBoostCooldown::%player%}
+            delete {ShadowStepCooldown::%player%}
+            delete {ShadowPlaneCooldown::%player%}
+            delete {ShadeGroupCooldown::%player%}
+
+            set {DashCooldownShow::%player%} to "&aReady!"
+            set {DoubleJumpCooldownShow::%player%} to "&aReady!"
+            set {BlowbackCooldownShow::%player%} to "&aReady!"
+            set {QuickPaceCooldownShow::%player%} to "&aReady!"
+            set {VelocityBoostCooldownShow::%player%} to "&aReady!"
+            set {SlothsSedativeCooldownShow::%player%} to "&aReady!"
+            set {ShadowStepCooldownShow::%player%} to "&aReady!"
+            set {ShadowPlaneCooldownShow::%player%} to "&aReady!"
+            set {ShadeGroupCooldownShow::%player%} to "&aReady!"

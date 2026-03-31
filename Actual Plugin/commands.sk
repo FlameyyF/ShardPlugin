@@ -1,0 +1,184 @@
+command /trust <text> <player>:
+    trigger:
+        if arg-1 is "add":
+            if arg-2 is set:
+                set {trusted::%arg-2%::%player%} to true
+                send "&a&l%arg-2% &ahas been trusted"
+        else if arg-1 is "remove":
+            if arg-2 is set:
+                delete {trusted::%arg-2%::%player%}
+                send "&c&l%arg-2% &chas been un-trusted"
+                    
+on tab complete for "/trust":
+    set tab completions for position 1 to "add" and "remove"
+
+command /powers:shardreload <player>:
+    permission: op
+    trigger:
+        if arg-1 is not set:
+            send "&cSpecify a player." to player
+            stop
+
+        if {mana::%arg-1%} is not set:
+            set {mana::%arg-1%} to 5
+
+        remove {crystal.shade::%arg-1%::item}, {crystal.speed::%arg-1%::item}, {crystal.flow::%arg-1%::item}, {crystal.oceanic::%arg-1%::item}, {crystal.flame::%arg-1%::item}, {crystal.metallic::%arg-1%::item}, {crystal.strength::%arg-1%::item}, {crystal.greed::%arg-1%::item} from arg-1
+
+        setCrystalItems(arg-1)
+
+        if {gem::%arg-1%} is 1:
+            give {crystal.shade::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 2:
+            give {crystal.speed::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 3:
+            give {crystal.flow::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 4:
+            give {crystal.oceanic::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 5:
+            give {crystal.flame::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 6:
+            give {crystal.metallic::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 7:
+            give {crystal.strength::%arg-1%::item} to arg-1
+        else if {gem::%arg-1%} is 8:
+            give {crystal.greed::%arg-1%::item} to arg-1
+        else:
+            send "&c%arg-1% does not have a shard gem set." to player
+            stop
+
+        send "&aReloaded %arg-1%'s shard item." to player
+        send "&aYour shard item was rebuilt." to arg-1
+
+command /powers:shardgive <text> <player>:
+    permission: op
+    trigger:
+
+        if {mana::%arg-2%} is not set:
+            set {mana::%arg-2%} to 5
+        
+        setCrystalItems(arg-2)
+
+        set {_shard} to lowercase arg-1
+        if {_shard} is "shade":
+            set {gem::%arg-2%} to 1
+            give {crystal.shade::%arg-2%::item} to arg-2
+        else if {_shard} is "speed":
+            set {gem::%arg-2%} to 2
+            give {crystal.speed::%arg-2%::item} to arg-2
+        else if {_shard} is "flow":
+            set {gem::%arg-2%} to 3
+            give {crystal.flow::%arg-2%::item} to arg-2
+        else if {_shard} is "oceanic":
+            set {gem::%arg-2%} to 4
+            give {crystal.oceanic::%arg-2%::item} to arg-2
+        else if {_shard} is "flame":
+            set {gem::%arg-2%} to 5
+            give {crystal.flame::%arg-2%::item} to arg-2
+        else if {_shard} is "metallic":
+            set {gem::%arg-2%} to 6
+            give {crystal.metallic::%arg-2%::item} to arg-2
+        else if {_shard} is "strength":
+            set {gem::%arg-2%} to 7
+            give {crystal.strength::%arg-2%::item} to arg-2
+        else if {_shard} is "greed":
+            set {gem::%arg-2%} to 8
+            give {crystal.greed::%arg-2%::item} to arg-2
+        else:
+            send "&cUnknown shard. Use: shade, speed, flow, oceanic, flame, metallic, strength, greed." to player
+            stop
+
+        send "&aGave %arg-2% the %{_shard}% shard." to player
+        send "&aYou were given the %{_shard}% shard." to arg-2
+
+command /powers:setshard <text> <player>:
+    permission: op
+    trigger:
+
+        if {mana::%arg-2%} is not set:
+            set {mana::%arg-2%} to 5
+        
+        setCrystalItems(arg-2)
+
+        set {_shard} to lowercase arg-1
+        if {_shard} is "shade":
+            set {gem::%arg-2%} to 1
+            give {crystal.shade::%arg-2%::item} to arg-2
+        else if {_shard} is "speed":
+            set {gem::%arg-2%} to 2
+            give {crystal.speed::%arg-2%::item} to arg-2
+        else if {_shard} is "flow":
+            set {gem::%arg-2%} to 3
+            give {crystal.flow::%arg-2%::item} to arg-2
+        else if {_shard} is "oceanic":
+            set {gem::%arg-2%} to 4
+            give {crystal.oceanic::%arg-2%::item} to arg-2
+        else if {_shard} is "flame":
+            set {gem::%arg-2%} to 5
+            give {crystal.flame::%arg-2%::item} to arg-2
+        else if {_shard} is "metallic":
+            set {gem::%arg-2%} to 6
+            give {crystal.metallic::%arg-2%::item} to arg-2
+        else if {_shard} is "strength":
+            set {gem::%arg-2%} to 7
+            give {crystal.strength::%arg-2%::item} to arg-2
+        else if {_shard} is "greed":
+            set {gem::%arg-2%} to 8
+            give {crystal.greed::%arg-2%::item} to arg-2
+        else:
+            send "&cUnknown shard. Use: shade, speed, flow, oceanic, flame, metallic, strength, greed." to player
+            stop
+
+        send "&aSet %arg-2%'s shard to %{_shard}%." to player
+        send "&aYour shard was set to %{_shard}%." to arg-2
+
+on tab complete for "/power:shardgive":
+    set tab completions for position 1 to "shade", "speed", "flow", "oceanic", "flame", "metallic", "strength", "greed"
+
+on tab complete for "/powers:setshard":
+    set tab completions for position 1 to "shade", "speed", "flow", "oceanic", "flame", "metallic", "strength", "greed"
+
+command /powers:setmana <player> <number>:
+    permission: op
+    trigger:
+
+        if arg-2 < 0:
+            send "&cMana cannot be below 0." to player
+            stop
+
+        if arg-2 > 10:
+            send "&cMax mana is 10." to player
+            stop
+
+        set {mana::%arg-1%} to arg-2
+        execute console command "powers:shardreload %arg-1%"
+        send "&aSet %arg-1%'s mana to %arg-2%." to player
+        send "&aYour mana was set to %arg-2%." to arg-1
+
+command /powers:giveitem <player> <text>:
+    permission: op
+    trigger:
+        if arg-2 is "trader":
+            give {Bliss.Trader} to arg-1
+            send "&aGave %arg-1% the Trader item." to player
+            send "&aYou were given the Trader item." to arg-1
+        else if arg-2 is "mana":
+            give {Mana.Item} to arg-1
+            send "&aGave %arg-1% a Mana Bottle." to player
+            send "&aYou were given a Mana Bottle." to arg-1
+        else:
+            send "&cUnknown item. Use: trader, mana." to player
+
+on tab complete for "/powers:giveitem":
+    set tab completions for position 2 to "trader", "mana"
+
+command /withdraw <number>:
+    aliases: /wdraw, /wd, /powers:withdraw
+    trigger:
+        if arg-1 > {mana::%player%}:
+            send "&cYou don't have that much mana to withdraw." to player
+            stop
+        else:
+            remove arg-1 from {mana::%player%}
+            execute console command "powers:shardreload %player%"
+            send "&aWithdrew &2%arg-1% &amana." to player
+            give arg-1 of {Mana.Item} to player
